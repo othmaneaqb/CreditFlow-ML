@@ -9,6 +9,16 @@ python run_final.py
 python -m jupyter notebook CreditFlow_Final.ipynb
 ```
 
+## Streamlit dashboard
+
+From the repository root, install `requirements.txt` and run:
+
+```powershell
+python -m streamlit run streamlit_app.py
+```
+
+The dashboard selects a held-out customer ID, shows historical bills and payments, and fits the frozen notebook model configurations on the training split for a September repayment estimate and October default score. M2 and M3 are selected by validation results; M1, M4 and M5 can be selected for comparison. The feature-row form produces illustrative predictions and does not alter reported evaluation metrics. All source data stays local. On this Windows setup, `.venv-manim\Scripts\python.exe -m streamlit run streamlit_app.py` uses the existing local environment.
+
 Le script `run_final.py --source chemin` permet d’utiliser un fichier déjà téléchargé. Le notebook peut également être exécuté par **Restart Kernel and Run All**. Le calcul M2 (CV) et KNN peut prendre plusieurs minutes. `prepare_data.py --source chemin` accepte le ZIP officiel, le XLS original ou un CSV conforme. Si le téléchargement échoue, télécharger manuellement l'archive UCI via `data/README.md`. Aucun chiffre bancaire ne doit être annoncé avant exécution réelle.
 
 ## Manim
