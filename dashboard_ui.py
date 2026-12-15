@@ -93,11 +93,13 @@ def plot_style(fig, height=260, y_title=None):
         template="plotly_white", height=height, margin=dict(l=25, r=8, t=16, b=20),
         font=dict(family="Inter, Arial, sans-serif", size=11, color=NAVY),
         paper_bgcolor="white", plot_bgcolor="white",
-        legend=dict(orientation="h", y=1.15, x=0, font=dict(size=10)),
+        legend=dict(orientation="h", y=1.15, x=0, font=dict(size=10, color="#344054")),
         hovermode="x unified",
     )
-    fig.update_xaxes(showgrid=False, linecolor=GRID, tickfont=dict(size=10))
-    fig.update_yaxes(gridcolor=GRID, zerolinecolor=GRID, title=y_title, tickfont=dict(size=10))
+    fig.update_xaxes(showgrid=False, linecolor=GRID, tickfont=dict(size=10, color="#475467"),
+                     title_font=dict(size=11, color="#344054"))
+    fig.update_yaxes(gridcolor=GRID, zerolinecolor=GRID, title=y_title,
+                     tickfont=dict(size=10, color="#475467"), title_font=dict(size=11, color="#344054"))
     return fig
 
 

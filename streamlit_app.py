@@ -64,29 +64,29 @@ def product_shell():
     with st.container(key="cf_topbar"):
         columns = st.columns([1.38, .84, 1.5, 1.34, .85, 1.55], vertical_alignment="center", gap="small")
         with columns[0]: brand()
-        for col, label, target, icon in [
-            (columns[1], "Overview", "Overview", ":material/home:"),
-            (columns[2], "Customer Predictions", "Customer Predictions", ":material/group:"),
-            (columns[3], "Model Comparison", "Model Comparison", ":material/layers:"),
-            (columns[4], "Analytics", "Analytics", ":material/bar_chart:"),
+        for col, label, target in [
+            (columns[1], "Overview", "Overview"),
+            (columns[2], "Customer Predictions", "Customer Predictions"),
+            (columns[3], "Model Comparison", "Model Comparison"),
+            (columns[4], "Analytics", "Analytics"),
         ]:
             with col:
                 active = current == target or (target == "Customer Predictions" and current == "Customers")
-                st.button(label, icon=icon, key=f"top_{target}", type="primary" if active else "secondary",
+                st.button(label, key=f"top_{target.lower().replace(' ', '_')}", type="primary" if active else "secondary",
                           width="stretch", on_click=navigate, args=(target,))
         with columns[5]:
             st.markdown('<span class="cf-prototype">◇ Academic Prototype</span>', unsafe_allow_html=True)
 
     with st.sidebar:
         st.markdown('<div class="cf-side-label">Main</div>', unsafe_allow_html=True)
-        for label, target, icon in [
-            ("Overview", "Overview", ":material/home:"),
-            ("Customers", "Customers", ":material/group:"),
-            ("Predictions", "Customer Predictions", ":material/target:"),
-            ("Models", "Model Comparison", ":material/layers:"),
-            ("Analytics", "Analytics", ":material/bar_chart:"),
+        for label, target in [
+            ("Overview", "Overview"),
+            ("Customers", "Customers"),
+            ("Predictions", "Customer Predictions"),
+            ("Models", "Model Comparison"),
+            ("Analytics", "Analytics"),
         ]:
-            st.button(label, icon=icon, key=f"side_{target}", type="primary" if current == target else "secondary",
+            st.button(label, key=f"side_{target.lower().replace(' ', '_')}", type="primary" if current == target else "secondary",
                       width="stretch", on_click=navigate, args=(target,))
         st.markdown('<div class="cf-side-divider"></div><div class="cf-side-label">Project info</div>', unsafe_allow_html=True)
         st.caption("▣  UCI Credit Card")
@@ -131,28 +131,28 @@ def overview(frame, regression, results, models, selection):
     row, forecast, score = prediction_for(customer, frame, models)
     left, right = st.columns([1.38, 1], gap="small")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_overview_payments"):
             panel_title(f"▥  Payment evolution & September forecast · test ID {customer}")
             st.plotly_chart(payment_chart(payment_history(row), forecast, 255), width="stretch", key="overview_payments")
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_overview_ranking"):
             panel_title("♧  Top classification models · validation F1")
             ranked = sorted(((NAMES[k.upper()], results[k]["val_metrics"]["f1"]) for k in ("m3", "m4", "m5")),
                             key=lambda item: item[1], reverse=True)
             rank_list(ranked)
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_overview_risk"):
             panel_title(f"◇  Customer risk summary · test ID {customer}")
             st.markdown(f'<span class="cf-mini-label">October default score</span> &nbsp; '
                         f'<span class="cf-badge">{score:.1%} · uncalibrated</span>', unsafe_allow_html=True)
 
     left, right = st.columns(2, gap="small")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_overview_action"):
             panel_title("◎  Next Best Action")
             st.markdown(f'<span class="cf-badge green">{next_action(score)}</span>', unsafe_allow_html=True)
             st.caption("Suggested from the October score using the fixed demonstration thresholds.")
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_overview_dates"):
             panel_title("▢  Two different prediction dates")
             st.markdown('<div class="cf-footnote">• September repayment: April–August history → September.<br>• October default: data through September → October.</div>', unsafe_allow_html=True)
     callout("Academic prototype for education. M2 was selected on validation but has weaker test RMSE. Scores are uncalibrated; this is not a banking decision system.")
@@ -170,7 +170,7 @@ def customers_page(frame, ids):
         ("September payment", f"{row['PAY_AMT1']:,.0f} NT$", "◇", "Observed", True),
     ]):
         with col: kpi(*args)
-    with st.container(border=True):
+    with st.container(border=True, key="cf_panel_customer_history"):
         panel_title("Historical bills and payments · observed")
         months = MONTHS
         bills = [row[f"BILL_AMT{i}"] for i in range(6, 0, -1)]
@@ -180,7 +180,7 @@ def customers_page(frame, ids):
         fig.add_scatter(x=months, y=bills, mode="lines+markers", name="Observed bill", line=dict(color=PURPLE, width=2))
         st.plotly_chart(plot_style(fig, 285, "Amount (NT$)"), width="stretch", key="directory_history")
     st.caption("This is a historical data view. Model inputs exclude demographic attributes and the repayment forecast does not use September outcomes.")
-    if st.button("View customer prediction", icon=":material/target:", type="primary"):
+    if st.button("View customer prediction", key="view_customer_prediction", type="primary"):
         st.session_state.customer_id = customer
         navigate("Customer Predictions")
         st.rerun()
@@ -204,21 +204,21 @@ def customer_page(frame, ids, models, selection):
     payments = payment_history(row)
     chart_col, score_col = st.columns([1.7, 1], gap="small")
     with chart_col:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_prediction_history"):
             panel_title("▥  Historical payments & September estimate")
             st.plotly_chart(payment_chart(payments, forecast, 295), width="stretch", key="customer_payments")
     with score_col:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_prediction_forecast"):
             panel_title("▣  September repayment · forecast")
             st.markdown(f'<div class="cf-big-value green">{forecast:,.0f} NT$</div><div class="cf-mini-label">April–August inputs · {reg}</div>', unsafe_allow_html=True)
             if forecast < 0: callout("Negative raw forecast: a model limitation. No clipping was applied.", "warning")
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_prediction_score"):
             panel_title("◇  October default · model score")
             st.markdown(f'<div class="cf-big-value">{score:.3f}</div><div class="cf-mini-label">{cls} · uncalibrated · '
                         f'{class_label} (class {predicted_class} at 0.50)</div>', unsafe_allow_html=True)
             st.progress(min(max(float(score), 0.0), 1.0))
             st.markdown('<div class="cf-footnote">0.00 &nbsp; &nbsp; 0.30 &nbsp; &nbsp; 0.70 &nbsp; &nbsp; 1.00</div>', unsafe_allow_html=True)
-    with st.container(border=True):
+    with st.container(border=True, key="cf_panel_prediction_action"):
         panel_title("◎  Next Best Action")
         st.markdown(f'<span class="cf-badge green">{next_action(score)}</span>', unsafe_allow_html=True)
         st.caption("Demonstration rule: <0.30 routine follow-up; 0.30–<0.70 reminder; ≥0.70 offer repayment-support contact.")
@@ -253,7 +253,7 @@ def comparison_page(results):
     page_title("Model Comparison", "Five from-scratch models compared on separate regression and classification tasks.")
     left, right = st.columns(2, gap="small")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_comparison_regression"):
             panel_title("↗  Regression · September repayment")
             rows = []
             for member in ("m1", "m2"):
@@ -267,7 +267,7 @@ def comparison_page(results):
                             f'{r["Test RMSE"]:,.0f}', f'{r["Test MAE"]:,.0f}', f'{r["Test R²"]:.3f}'] for r in rows], selected="M2")
             st.caption("RMSE and MAE in NT$. M1 uses 15 features; M2 uses 3 selected features.")
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_comparison_classification"):
             panel_title("◇  Classification · October default")
             rows = []
             for member in ("m3", "m4", "m5"):
@@ -284,7 +284,7 @@ def comparison_page(results):
             st.caption("Positive class = 1. All classifiers use the 19 canonical classification features.")
     left, right = st.columns(2, gap="small")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_comparison_rmse"):
             panel_title("▥  RMSE comparison · lower is better")
             fig = go.Figure()
             fig.add_bar(x=reg.Model, y=reg["Val RMSE"], name="Validation", marker_color=GREEN)
@@ -292,7 +292,7 @@ def comparison_page(results):
             fig.update_layout(barmode="group")
             st.plotly_chart(plot_style(fig, 250, "RMSE (NT$)"), width="stretch", key="reg_compare")
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_comparison_f1"):
             panel_title("▥  F1 comparison · higher is better")
             fig = go.Figure()
             fig.add_bar(x=cls.Model, y=cls["Val F1"], name="Validation", marker_color=GREEN)
@@ -309,17 +309,19 @@ def comparison_page(results):
 def confusion_chart(matrix, title):
     z = np.asarray(matrix)
     fig = go.Figure(go.Heatmap(z=z, x=["Predicted 0", "Predicted 1"], y=["Actual 0", "Actual 1"],
-                               colorscale=[[0, "#f4f0ff"], [1, PURPLE]], showscale=False,
+                               colorscale=[[0, "#f4f0ff"], [1, "#c2b4f5"]], showscale=False,
                                text=z, texttemplate="%{text:,}", textfont=dict(size=12, color=NAVY)))
-    fig.update_layout(title=dict(text=title, font=dict(size=12)), yaxis_autorange="reversed")
-    return plot_style(fig, 260)
+    fig = plot_style(fig, 260)
+    fig.update_layout(title=dict(text=title, font=dict(size=11, color=NAVY), x=0, xanchor="left"),
+                      margin=dict(l=25, r=8, t=38, b=20), yaxis_autorange="reversed")
+    return fig
 
 
 def analytics_page(results, models):
     page_title("Analytics", "Training behavior, classification diagnostics, and held-out errors from the real UCI experiment.")
     left, right = st.columns([1, 1], gap="small")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_analytics_learning"):
             panel_title("⌁  Training convergence")
             learning = st.selectbox("Gradient-descent model", ["M1", "M2", "M3", "M4"], format_func=lambda x: NAMES[x])
             history = models[learning].loss_history
@@ -328,7 +330,7 @@ def analytics_page(results, models):
             fig.update_xaxes(title="Training update")
             st.plotly_chart(plot_style(fig, 255, "Training objective"), width="stretch", key="learning_curve")
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_analytics_confusion"):
             panel_title("◇  Confusion matrices")
             classifier = st.selectbox("Classifier", ["M3", "M4", "M5"], format_func=lambda x: NAMES[x], key="analytics_classifier")
             item = results[classifier.lower()]
@@ -339,7 +341,7 @@ def analytics_page(results, models):
                                 width="stretch", key="val_matrix")
     left, right = st.columns(2, gap="small")
     with left:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_analytics_threshold"):
             panel_title("◎  Validation threshold exploration")
             scores, labels = validation_scores(classifier)
             thresholds = np.linspace(.05, .95, 19)
@@ -351,13 +353,15 @@ def analytics_page(results, models):
             fig.update_xaxes(title="Score threshold", range=[0, 1]); fig.update_yaxes(range=[0, 1])
             st.plotly_chart(plot_style(fig, 270, "Validation metric"), width="stretch", key="threshold_chart")
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="cf_panel_analytics_error"):
             panel_title("▥  M2 held-out repayment error")
             errors = regression_errors()
             fig = go.Figure(go.Histogram(x=errors, nbinsx=55, marker_color=LAVENDER, name="Prediction − observed"))
             fig.update_xaxes(title="Prediction minus observed payment (NT$)")
             st.plotly_chart(plot_style(fig, 270, "Customers"), width="stretch", key="error_histogram")
-            st.caption(f"Median absolute error: {np.median(np.abs(errors)):,.0f} NT$ · 90th percentile: {np.percentile(np.abs(errors), 90):,.0f} NT$ (computed on held-out test rows).")
+            st.markdown(f'<div class="cf-footnote">Median absolute error: {np.median(np.abs(errors)):,.0f} NT$ · '
+                        f'90th percentile: {np.percentile(np.abs(errors), 90):,.0f} NT$ (computed on held-out test rows).</div>',
+                        unsafe_allow_html=True)
     callout("Evaluation: the shared stratified split has 19,200 train, 4,800 validation, and 6,000 test customers. Models and preprocessing fit on train only. Validation selects M2/M3; test reports final performance. Scores are uncalibrated and NBA thresholds are demonstration rules.")
     st.caption("M1/M2 training objectives use scaled repayment targets; M2 includes Ridge regularization. M3/M4 use log loss, so the vertical scales are not directly comparable. M5 has no gradient-descent curve. Historical data and arbitrary action thresholds do not support automated banking decisions.")
 

@@ -31,6 +31,7 @@ manim/review/
 manim/*.mp4
 presentation/figures/*.png
 results/*.png
+dashboard_review/
 
 # Local agent runtime files
 .github/modernize/.runtime/
