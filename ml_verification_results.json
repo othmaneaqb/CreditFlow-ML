@@ -1,0 +1,282 @@
+{
+  "m1": {
+    "model": "Linear regression multiple",
+    "task": "R",
+    "params": {
+      "lr": 0.1,
+      "scale": true,
+      "epochs": 500,
+      "features": [
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ]
+    },
+    "val_metrics": {
+      "mse": 174240490.4785591,
+      "rmse": 13200.018578720224,
+      "mae": 4755.062114340983,
+      "r2": 0.15108191931002946
+    },
+    "test_metrics": {
+      "mse": 265832074.97455248,
+      "rmse": 16304.357545593524,
+      "mae": 5018.985781536477,
+      "r2": 0.19102717874031505
+    },
+    "test_rows": 6000,
+    "single_row_ok": true,
+    "ids_aligned": true,
+    "score_range": null
+  },
+  "m2": {
+    "model": "Polynomial regression (GD) + Ridge",
+    "task": "R",
+    "params": {
+      "features": [
+        "PAY_AMT2",
+        "BILL_AMT2",
+        "PAY_2"
+      ],
+      "degree": 3,
+      "lam": 1000.0,
+      "lr": 0.1,
+      "n_iters_run": 722
+    },
+    "val_metrics": {
+      "mse": 143158734.24844208,
+      "rmse": 11964.895914651413,
+      "mae": 4942.502611416527,
+      "r2": 0.30251551990926195
+    },
+    "test_metrics": {
+      "mse": 396599675.7129394,
+      "rmse": 19914.810461386252,
+      "mae": 5400.154328943636,
+      "r2": -0.20692116857187326
+    },
+    "test_rows": 6000,
+    "single_row_ok": true,
+    "ids_aligned": true,
+    "score_range": null
+  },
+  "m3": {
+    "model": "Logistic Regression linéaire from scratch — M3",
+    "task": "C",
+    "params": {
+      "learning_rate": 0.001,
+      "n_iterations": 1000,
+      "threshold": 0.5,
+      "features": [
+        "LIMIT_BAL",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ]
+    },
+    "val_metrics": {
+      "accuracy": 0.8060416666666667,
+      "precision": 0.5825977301387137,
+      "recall": 0.4350282485875706,
+      "f1": 0.4981132075471698,
+      "confusion_matrix": [
+        [
+          3407,
+          331
+        ],
+        [
+          600,
+          462
+        ]
+      ]
+    },
+    "test_metrics": {
+      "accuracy": 0.8018333333333333,
+      "precision": 0.5705521472392638,
+      "recall": 0.42049736247174074,
+      "f1": 0.4841648590021692,
+      "confusion_matrix": [
+        [
+          4253,
+          420
+        ],
+        [
+          769,
+          558
+        ]
+      ]
+    },
+    "test_rows": 6000,
+    "single_row_ok": true,
+    "ids_aligned": true,
+    "score_range": [
+      0.04135190742604768,
+      0.8607266395668487
+    ]
+  },
+  "m4": {
+    "model": "Nonlinear Logistic Regression (NumPy, polynomial mapping)",
+    "task": "C",
+    "params": {
+      "degree": 2,
+      "learning_rate": 0.1,
+      "n_iterations": 350,
+      "feature_names": [
+        "LIMIT_BAL",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "expanded_features": 209
+    },
+    "val_metrics": {
+      "accuracy": 0.811875,
+      "precision": 0.6666666666666666,
+      "recall": 0.2994350282485876,
+      "f1": 0.41325536062378165,
+      "confusion_matrix": [
+        [
+          3579,
+          159
+        ],
+        [
+          744,
+          318
+        ]
+      ]
+    },
+    "test_metrics": {
+      "accuracy": 0.813,
+      "precision": 0.6666666666666666,
+      "recall": 0.3089675960813866,
+      "f1": 0.42224510813594235,
+      "confusion_matrix": [
+        [
+          4468,
+          205
+        ],
+        [
+          917,
+          410
+        ]
+      ]
+    },
+    "test_rows": 6000,
+    "single_row_ok": true,
+    "ids_aligned": true,
+    "score_range": [
+      0.0012024013942088755,
+      0.9999999990159959
+    ]
+  },
+  "m5": {
+    "model": "KNN from scratch",
+    "task": "C",
+    "params": {
+      "k": 15,
+      "scale": true,
+      "features": [
+        "LIMIT_BAL",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ]
+    },
+    "val_metrics": {
+      "accuracy": 0.813125,
+      "precision": 0.6332794830371568,
+      "recall": 0.3691148775894539,
+      "f1": 0.46638905413444376,
+      "confusion_matrix": [
+        [
+          3511,
+          227
+        ],
+        [
+          670,
+          392
+        ]
+      ]
+    },
+    "test_metrics": {
+      "accuracy": 0.8138333333333333,
+      "precision": 0.63125,
+      "recall": 0.38055764883195176,
+      "f1": 0.47484720263281616,
+      "confusion_matrix": [
+        [
+          4378,
+          295
+        ],
+        [
+          822,
+          505
+        ]
+      ]
+    },
+    "test_rows": 6000,
+    "single_row_ok": true,
+    "ids_aligned": true,
+    "score_range": [
+      0.0,
+      1.0
+    ]
+  }
+}

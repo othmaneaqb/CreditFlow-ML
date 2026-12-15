@@ -1,0 +1,50 @@
+# Python, Jupyter, and virtual environments
+.venv/
+.venv-manim/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+*.egg-info/
+dist/
+build/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+tmp/
+temp/
+
+# Manim render cache and visual review frames
+manim/media/
+manim/review/
+manim/*.mp4
+presentation/figures/*.png
+results/*.png
+
+# Local agent runtime files
+.github/modernize/.runtime/
+
+# Secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials.json
+secrets.json
+.streamlit/secrets.toml
