@@ -87,18 +87,24 @@ def fitted_model(member):
     return model
 
 
-def predict_row(member, row):
+def predict_row(member, row, model=None):
     """Return one raw prediction (and score for classification)."""
     features = R_FEATURES if member in ("M1", "M2") else C_FEATURES
     values = np.array([[row[name] for name in features]], dtype=float)
     if not np.isfinite(values).all():
         raise ValueError("All feature values must be finite")
-    model = fitted_model(member)
+    model = fitted_model(member) if model is None else model
     prediction = model.predict(values)
     result = {"prediction": float(prediction[0])}
     if member in ("M3", "M4", "M5"):
         result["score"] = float(model.predict_score(values)[0])
     return result
+
+
+@lru_cache(maxsize=1)
+def fitted_models():
+    """Build all five models once, before handling page or customer changes."""
+    return {member: fitted_model(member) for member in NOTEBOOKS}
 
 
 def next_action(score):
